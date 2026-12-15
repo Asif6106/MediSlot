@@ -9,16 +9,44 @@ import {
     deleteSpecializationController
 } from '../controllers/specializations.controller.js';
 
+import { authenticateToken } from '../middlewares/auth.middleware.js';
+import { authorizePermission } from '../middlewares/authorize.middleware.js';
+
 const router = express.Router();
 
-router.get('/', getAllSpecializationsController);
+// All routes require authentication
+router.use(authenticateToken);
 
-router.get('/:id', getSpecializationByIdController);
+// Read operations
+router.get(
+    '/',
+    authorizePermission('DOCTOR_VIEW'),
+    getAllSpecializationsController
+);
 
-router.post('/', createSpecializationController);
+router.get(
+    '/:id',
+    authorizePermission('DOCTOR_VIEW'),
+    getSpecializationByIdController
+);
 
-router.put('/:id', updateSpecializationController);
+// Management operations
+router.post(
+    '/',
+    authorizePermission('SPECIALIZATION_MANAGE'),
+    createSpecializationController
+);
 
-router.delete('/:id', deleteSpecializationController);
+router.put(
+    '/:id',
+    authorizePermission('SPECIALIZATION_MANAGE'),
+    updateSpecializationController
+);
+
+router.delete(
+    '/:id',
+    authorizePermission('SPECIALIZATION_MANAGE'),
+    deleteSpecializationController
+);
 
 export default router;

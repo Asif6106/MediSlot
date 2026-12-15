@@ -8,17 +8,42 @@ import {
     updateDoctorController,
     deleteDoctorController
 } from '../controllers/doctors.controller.js';
+import { authenticateToken } from '../middlewares/auth.middleware.js';
+import { authorizePermission } from '../middlewares/authorize.middleware.js';
 
 const router = express.Router();
 
-router.get('/', getAllDoctorsController);
+router.use(authenticateToken);
 
-router.get('/:id', getDoctorByIdController);
+// View doctors
+router.get(
+    '/',
+    authorizePermission('DOCTOR_VIEW'),
+    getAllDoctorsController
+);
 
-router.post('/', createDoctorController);
+router.get(
+    '/:id',
+    authorizePermission('DOCTOR_VIEW'),
+    getDoctorByIdController
+);
 
-router.put('/:id', updateDoctorController);
+// Manage doctors
+router.post(
+    '/',
+    authorizePermission('DOCTOR_MANAGE'),
+    createDoctorController
+);
 
-router.delete('/:id', deleteDoctorController);
+router.put(
+    '/:id',
+    authorizePermission('DOCTOR_MANAGE'),
+    updateDoctorController
+);
 
+router.delete(
+    '/:id',
+    authorizePermission('DOCTOR_MANAGE'),
+    deleteDoctorController
+);
 export default router;

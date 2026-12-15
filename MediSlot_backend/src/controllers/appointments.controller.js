@@ -59,7 +59,8 @@ export const rescheduleAppointmentController = async (req, res, next) => {
     try {
         const appointment = await rescheduleAppointment(
             req.params.id,
-            req.body
+            req.body,
+            req.user
         );
 
         res.status(200).json({
@@ -90,7 +91,7 @@ export const cancelAppointmentController = async (req, res, next) => {
 // PATCH /api/appointments/:id/complete
 export const completeAppointmentController = async (req, res, next) => {
     try {
-        const appointment = await completeAppointment(req.params.id);
+        const appointment = await completeAppointment(req.params.id, req.user);
 
         res.status(200).json({
             success: true,
