@@ -268,7 +268,7 @@ export const deleteDoctor = async (doctorId) => {
 
     } catch (error) {
         // Foreign-key violation
-        if (error.code === '23503') {
+        if (error.code === '23503' || error.code === '23001') {
             throw createError(
                 'Cannot delete doctor because related appointment or availability records exist',
                 409

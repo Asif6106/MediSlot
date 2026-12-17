@@ -1,0 +1,62 @@
+@if (appointment(); as item) {
+<div class="container-fluid">
+  <div class="mb-4">
+    <h3 class="fw-bold">Appointment #{{ item.id }}</h3>
+  </div>
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> } @if (success()) { <div
+    class="alert alert-success">{{ success() }}</div> }
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4"><strong>Patient</strong>
+          <div>{{ item.patientName }}</div>
+        </div>
+        <div class="col-md-4"><strong>Doctor</strong>
+          <div>{{ item.doctorName }}</div>
+        </div>
+        <div class="col-md-4"><strong>Status</strong>
+          <div>{{ item.status }}</div>
+        </div>
+        <div class="col-md-4"><strong>Date</strong>
+          <div>{{ item.startTime | date:'mediumDate' }}</div>
+        </div>
+        <div class="col-md-4"><strong>Time</strong>
+          <div>{{ item.startTime | date:'shortTime' }} - {{ item.endTime | date:'shortTime' }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  @if (item.status === 'Pending' || item.status === 'Confirmed') {
+  <div class="d-flex gap-2 mb-3">
+    @if (auth.currentUser()?.role === 'Patient' || auth.currentUser()?.role === 'Receptionist' ||
+    auth.currentUser()?.role === 'Administrator')
+    {
+    <button class="btn btn-outline-primary" type="button" data-bs-toggle="collapse"
+      data-bs-target="#rescheduleForm">Reschedule</button>
+    <button class="btn btn-outline-danger" type="button" (click)="cancel()">Cancel</button>
+    }
+    @if (auth.currentUser()?.role === 'Doctor' || auth.currentUser()?.role === 'Administrator') { <button
+      class="btn btn-success" type="button" (click)="complete()">Complete</button> }
+  </div>
+  @if (auth.currentUser()?.role === 'Patient' || auth.currentUser()?.role === 'Receptionist' || auth.currentUser()?.role
+  === 'Administrator') {
+  <div class="collapse card" id="rescheduleForm">
+    <div class="card-body">
+      <form [formGroup]="rescheduleForm" (ngSubmit)="reschedule()">
+        <div class="row g-3">
+          <div class="col-md-4"><label class="form-label">Date</label><input type="date" class="form-control"
+              formControlName="date" (change)="selectDate($any($event.target).value)"></div>
+          <div class="col-md-8"><label class="form-label">Available Slot</label><select class="form-select"
+              formControlName="startTime">
+              <option value="">Select slot</option>@for (slot of slots(); track slot) { <option [value]="slot">{{ slot |
+                date:'medium' }}</option> }
+            </select></div>
+        </div>
+        <button class="btn btn-primary mt-3">Save Reschedule</button>
+      </form>
+    </div>
+  </div>
+  }
+  }
+</div>
+}

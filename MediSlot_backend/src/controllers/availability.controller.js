@@ -1,6 +1,7 @@
 
 import {
     getAllAvailability,
+    getAvailableSlots,
     getAvailabilityById,
     createAvailability,
     updateAvailability,
@@ -10,6 +11,19 @@ import {
 export const getAllAvailabilityController = async (req, res, next) => {
     try {
         const data = await getAllAvailability(req.query);
+
+        res.status(200).json({
+            success: true,
+            data
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const getAvailableSlotsController = async (req, res, next) => {
+    try {
+        const data = await getAvailableSlots(req.query);
 
         res.status(200).json({
             success: true,

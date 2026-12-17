@@ -9,8 +9,17 @@ const accounts = [
     'admin@medislot.com',
     'doctor1@medislot.com',
     'doctor2@medislot.com',
+    'doctor3@medislot.com',
+    'doctor4@medislot.com',
+    'doctor5@medislot.com',
     'patient1@medislot.com',
     'patient2@medislot.com',
+    'patient3@medislot.com',
+    'patient4@medislot.com',
+    'patient5@medislot.com',
+    'patient6@medislot.com',
+    'patient7@medislot.com',
+    'patient8@medislot.com',
     'reception@medislot.com'
 ];
 

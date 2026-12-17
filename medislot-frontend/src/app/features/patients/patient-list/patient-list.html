@@ -1,0 +1,25 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div><h3 class="fw-bold mb-0">Patients</h3><p class="text-muted mb-0">View and manage patient profiles.</p></div>
+    @if (auth.currentUser()?.role === 'Administrator' || auth.currentUser()?.role === 'Receptionist') {
+      <a class="btn btn-primary" routerLink="new">+ Add Patient</a>
+    }
+  </div>
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+  <div class="card"><div class="card-body table-responsive"><table class="table align-middle">
+    <thead><tr><th>ID</th><th>Name</th><th>Contact</th><th>Actions</th></tr></thead><tbody>
+      @if (loading()) { <tr><td colspan="4" class="text-center py-4">Loading...</td></tr> }
+      @else if (items().length === 0) { <tr><td colspan="4" class="text-center py-4 text-muted">No patients found.</td></tr> }
+      @else { @for (item of items(); track item.id) { <tr>
+        <td>{{ item.id }}</td><td>{{ item.name }}</td><td>{{ item.contact }}</td>
+        <td class="d-flex gap-2">
+          @if (auth.currentUser()?.role === 'Administrator' || auth.currentUser()?.role === 'Receptionist') {
+            <a class="btn btn-sm btn-outline-primary" [routerLink]="[item.id, 'edit']">Edit</a>
+          }
+          @if (auth.currentUser()?.role === 'Administrator') {
+            <button class="btn btn-sm btn-outline-danger" type="button" (click)="deleteItem(item)">Delete</button>
+          }
+        </td>
+      </tr> } }
+    </tbody></table></div></div>
+</div>

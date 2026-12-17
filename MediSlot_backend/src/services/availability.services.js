@@ -139,6 +139,82 @@ export const getAllAvailability = async (filters = {}) => {
     return result.rows;
 };
 
+export const getAvailableSlots = async ({ doctorId, date } = {}) => {
+    if (!doctorId || !date) {
+        throw createError('Doctor ID and date are required', 400);
+    }
+
+    const id = validateDoctorId(doctorId);
+    validateDate(date);
+
+    const [availabilityResult, appointmentsResult] = await Promise.all([
+        pool.query(
+            `SELECT start_time AS "startTime", end_time AS "endTime"
+             FROM doctor_availability
+             WHERE doctor_id = $1 AND available_date = $2
+             ORDER BY start_time`,
+            [id, date]
+        ),
+        pool.query(
+            `SELECT start_time AS "startTime", end_time AS "endTime"
+             FROM appointments
+             WHERE doctor_id = $1
+               AND status IN ('Pending', 'Confirmed')
+               AND start_time <
+                   (($2::date + 1)::timestamp AT TIME ZONE 'Asia/Kolkata')
+               AND end_time >
+                   (($2::date)::timestamp AT TIME ZONE 'Asia/Kolkata')`,
+            [id, date]
+        )
+    ]);
+
+    const bookedAppointments = appointmentsResult.rows.map((appointment) => ({
+        start: new Date(appointment.startTime),
+        end: new Date(appointment.endTime)
+    }));
+    const now = Date.now();
+    const slots = [];
+
+    for (const window of availabilityResult.rows) {
+        const [startHour, startMinute] = window.startTime
+            .slice(0, 5)
+            .split(':')
+            .map(Number);
+        const [endHour, endMinute] = window.endTime
+            .slice(0, 5)
+            .split(':')
+            .map(Number);
+        const windowStart = startHour * 60 + startMinute;
+        const windowEnd = endHour * 60 + endMinute;
+
+        for (
+            let minutes = windowStart;
+            minutes + 30 <= windowEnd;
+            minutes += 30
+        ) {
+            const hour = String(Math.floor(minutes / 60)).padStart(2, '0');
+            const minute = String(minutes % 60).padStart(2, '0');
+            const start = new Date(`${date}T${hour}:${minute}:00+05:30`);
+            const end = new Date(start.getTime() + 30 * 60 * 1000);
+
+            if (
+                start.getTime() <= now ||
+                bookedAppointments.some(
+                    (appointment) =>
+                        appointment.start < end && appointment.end > start
+                )
+            ) {
+                continue;
+            }
+
+            slots.push(start.toISOString());
+        }
+    }
+
+    return slots;
+};
+
+
 // ==========================================
 // 2. GET AVAILABILITY BY ID
 // ==========================================

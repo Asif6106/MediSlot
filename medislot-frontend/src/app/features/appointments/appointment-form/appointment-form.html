@@ -1,0 +1,17 @@
+<div class="container-fluid"><div class="mb-4"><h3 class="fw-bold">Book Appointment</h3><p class="text-muted mb-0">Choose a doctor and an available time slot.</p></div>
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> } @if (success()) { <div class="alert alert-success">{{ success() }}</div> }
+<div class="card"><div class="card-body"><form [formGroup]="form" (ngSubmit)="submit()">
+  <div class="row g-3">
+    @if (auth.currentUser()?.role === 'Administrator' || auth.currentUser()?.role === 'Receptionist') {
+      <div class="col-md-6"><label class="form-label">Patient</label><select class="form-select" formControlName="patientId"><option value="">Select patient</option>@for (patient of patients(); track patient.id) { <option [value]="patient.id">{{ patient.name }}</option> }</select></div>
+    }
+    <div class="col-md-6"><label class="form-label">Specialization</label><select class="form-select" formControlName="specializationId" (change)="selectSpecialization($any($event.target).value)"><option value="">Select specialization</option>@for (item of specializations(); track item.id) { <option [value]="item.id">{{ item.name }}</option> }</select></div>
+    <div class="col-md-6"><label class="form-label">Doctor</label><select class="form-select" formControlName="doctorId" (change)="selectDoctor($any($event.target).value)"><option value="">Select doctor</option>@for (item of doctors(); track item.id) { <option [value]="item.id">{{ item.name }}</option> }</select></div>
+    <div class="col-md-6"><label class="form-label">Date</label><select class="form-select" formControlName="date" (change)="selectDate($any($event.target).value)">
+      <option value="">Select date</option>@for (item of availability(); track item.id) { <option [value]="normalizeAvailableDate(item.availableDate)">{{ normalizeAvailableDate(item.availableDate) }}</option> }
+    </select></div>
+    <div class="col-md-12"><label class="form-label">Available Slot</label><select class="form-select" formControlName="startTime"><option value="">Select slot</option>@for (slot of slots(); track slot) { <option [value]="slot">{{ slot | date:'medium' }}</option> }</select></div>
+  </div>
+  @if (slots().length === 0 && form.value.date) { <div class="alert alert-warning mt-3">No available slots for the selected date.</div> }
+  <button class="btn btn-primary mt-4" [disabled]="isLoading() || slots().length === 0">{{ isLoading() ? 'Booking...' : 'Confirm Booking' }}</button>
+</form></div></div></div>

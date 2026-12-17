@@ -1,0 +1,12 @@
+<div class="container-fluid"><div class="mb-4"><h3 class="fw-bold">Appointment Reports</h3><p class="text-muted mb-0">Summary generated from backend appointment data.</p></div>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card"><div class="card-body"><span class="text-muted">Total</span><h3>{{ appointments().length }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><span class="text-muted">Pending</span><h3>{{ count('Pending') }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><span class="text-muted">Completed</span><h3>{{ count('Completed') }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><span class="text-muted">Cancelled</span><h3>{{ count('Cancelled') }}</h3></div></div></div>
+</div>
+<div class="card"><div class="card-body table-responsive"><table class="table align-middle"><thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr></thead><tbody>
+  @if (loading()) { <tr><td colspan="5" class="text-center py-4">Loading report...</td></tr> }
+  @else if (appointments().length === 0) { <tr><td colspan="5" class="text-center py-4 text-muted">No appointment data.</td></tr> }
+  @else { @for (item of appointments(); track item.id) { <tr><td>#{{ item.id }}</td><td>{{ item.patientName }}</td><td>{{ item.doctorName }}</td><td>{{ item.startTime | date:'mediumDate' }}</td><td>{{ item.status }}</td></tr> } }
+</tbody></table></div></div></div>

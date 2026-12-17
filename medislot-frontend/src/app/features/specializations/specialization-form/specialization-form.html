@@ -1,0 +1,46 @@
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h3 class="fw-bold">Add Specialization</h3>
+        <p class="text-muted mb-0">
+            Enter the medical specialization details.
+        </p>
+    </div>
+
+    <div class="card form-card">
+        <div class="card-body">
+
+            <form [formGroup]="specializationForm" (ngSubmit)="onSubmit()">
+
+                <div class="mb-3">
+                    <label for="name" class="form-label">
+                        Specialization Name
+                    </label>
+
+                    <input type="text" id="name" class="form-control" formControlName="name"
+                        placeholder="e.g. Cardiology" />
+
+                    @if (specializationForm.get('name')?.touched &&
+                    specializationForm.get('name')?.hasError('required')) {
+                    <small class="text-danger">
+                        Specialization name is required.
+                    </small>
+                    }
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary" [disabled]="isLoading()">
+                        {{ isLoading() ? 'Saving...' : 'Save Specialization' }}
+                    </button>
+
+                    <button type="button" class="btn btn-outline-secondary">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,9 @@
+<div class="container-fluid"><div class="mb-4"><h3 class="fw-bold">Appointment History</h3></div>
+<div class="card"><div class="card-body">
+  <div class="row g-2 mb-3"><div class="col-md-4"><select class="form-select" (change)="setStatus($any($event.target).value)"><option value="">All history</option><option>Completed</option><option>Cancelled</option></select></div><div class="col-md-4"><input type="date" class="form-control" (change)="setDate($any($event.target).value)"></div></div>
+  <div class="table-responsive"><table class="table align-middle"><thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr></thead><tbody>
+    @if (loading()) { <tr><td colspan="5" class="text-center py-4">Loading...</td></tr> }
+    @else if (filtered().length === 0) { <tr><td colspan="5" class="text-center py-4 text-muted">No history found.</td></tr> }
+    @else { @for (item of filtered(); track item.id) { <tr><td>#{{ item.id }}</td><td>{{ item.patientName }}</td><td>{{ item.doctorName }}</td><td>{{ item.startTime | date:'mediumDate' }}</td><td>{{ item.status }}</td></tr> } }
+  </tbody></table></div>
+</div></div></div>

@@ -1,0 +1,92 @@
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold">Patient Dashboard</h3>
+            <p class="text-muted mb-0">
+                Manage your appointments and visit history.
+            </p>
+        </div>
+
+        <a routerLink="/patient/appointments/book" class="btn btn-primary">
+            Book Appointment
+        </a>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6 col-xl-4">
+            <div class="card dashboard-card">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Upcoming Appointments</p>
+                    <h3 class="fw-bold mb-0">{{ (appointments().length) }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+            <div class="card dashboard-card">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Completed Appointments</p>
+                    <h3 class="fw-bold mb-0">{{ statistics()?.completedAppointments ?? '--' }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+            <div class="card dashboard-card">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Cancelled Appointments</p>
+                    <h3 class="fw-bold mb-0">{{ allAppointments().filter((item) => item.status === 'Cancelled').length }}</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Upcoming Appointments -->
+    <div class="card dashboard-card">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">My Upcoming Appointments</h5>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Appointment ID</th>
+                            <th>Doctor</th>
+                            <th>Specialization</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (loading()) {
+                            <tr><td colspan="6" class="text-center text-muted py-4">Loading appointments...</td></tr>
+                        } @else if (appointments().length === 0) {
+                            <tr><td colspan="6" class="text-center text-muted py-4">No upcoming appointments.</td></tr>
+                        } @else {
+                            @for (appointment of appointments(); track appointment.id) {
+                                <tr>
+                                    <td>#{{ appointment.id }}</td>
+                                    <td>{{ appointment.doctorName }}</td>
+                                    <td>{{ appointment.specialization }}</td>
+                                    <td>{{ appointment.startTime | date:'mediumDate' }}</td>
+                                    <td>{{ appointment.startTime | date:'shortTime' }}</td>
+                                    <td><span class="badge text-bg-secondary">{{ appointment.status }}</span></td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>

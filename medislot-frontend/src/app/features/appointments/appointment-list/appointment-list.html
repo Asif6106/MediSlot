@@ -1,0 +1,27 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div><h3 class="fw-bold mb-0">Appointments</h3><p class="text-muted mb-0">Search and manage appointments.</p></div>
+    @if (auth.currentUser()?.role === 'Patient' || auth.currentUser()?.role === 'Receptionist' || auth.currentUser()?.role === 'Administrator') {
+      <a class="btn btn-primary" routerLink="book">+ Book Appointment</a>
+    }
+  </div>
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+  <div class="card"><div class="card-body">
+    <div class="row g-2 mb-3">
+      <div class="col-md-4"><select class="form-select" (change)="setStatus($any($event.target).value)">
+        <option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option>
+      </select></div>
+      <div class="col-md-4"><input type="date" class="form-control" (change)="setDate($any($event.target).value)"></div>
+    </div>
+    <div class="table-responsive"><table class="table align-middle"><thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr></thead><tbody>
+      @if (loading()) { <tr><td colspan="7" class="text-center py-4">Loading...</td></tr> }
+      @else if (filtered().length === 0) { <tr><td colspan="7" class="text-center py-4 text-muted">No appointments found.</td></tr> }
+      @else { @for (item of filtered(); track item.id) { <tr>
+        <td>#{{ item.id }}</td><td>{{ item.patientName }}</td><td>{{ item.doctorName }}</td>
+        <td>{{ item.startTime | date:'mediumDate' }}</td><td>{{ item.startTime | date:'shortTime' }}</td>
+        <td><span class="badge text-bg-secondary">{{ item.status }}</span></td>
+        <td><a class="btn btn-sm btn-outline-primary" [routerLink]="[item.id]">Details</a></td>
+      </tr> } }
+    </tbody></table></div>
+  </div></div>
+</div>

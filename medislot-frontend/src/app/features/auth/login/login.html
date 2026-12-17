@@ -1,0 +1,66 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow border-0 p-4" style="width: 100%; max-width: 440px;">
+
+        <div class="text-center mb-4">
+            <h1 class="text-primary fw-bold">MediSlot</h1>
+            <p class="text-muted">Doctor Appointment Management</p>
+        </div>
+
+        <h3 class="fw-bold">Welcome Back</h3>
+        <p class="text-muted">Sign in to access your account.</p>
+
+        @if (successMessage()) {
+        <div class="alert alert-success">
+            {{ successMessage() }}
+        </div>
+        }
+
+        @if (errorMessage()) {
+        <div class="alert alert-danger">
+            {{ errorMessage() }}
+        </div>
+        }
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+
+                <input type="email" id="email" class="form-control" placeholder="Enter your email"
+                    formControlName="email" />
+
+                @if (loginForm.get('email')?.touched &&
+                loginForm.get('email')?.hasError('required')) {
+                <small class="text-danger">Email is required.</small>
+                }
+
+                @if (loginForm.get('email')?.touched &&
+                loginForm.get('email')?.hasError('email')) {
+                <small class="text-danger">Enter a valid email.</small>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+
+                <input type="password" id="password" class="form-control" placeholder="Enter your password"
+                    formControlName="password" />
+
+                @if (loginForm.get('password')?.touched &&
+                loginForm.get('password')?.hasError('required')) {
+                <small class="text-danger">Password is required.</small>
+                }
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100" [disabled]="isLoading()">
+                {{ isLoading() ? 'Signing in...' : 'Sign In' }}
+            </button>
+
+        </form>
+
+        <p class="text-center text-muted mt-4 mb-0 small">
+            Secure access to MediSlot
+        </p>
+
+    </div>
+</div>

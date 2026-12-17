@@ -3,6 +3,7 @@ import express from 'express';
 
 import {
     getAllAvailabilityController,
+    getAvailableSlotsController,
     getAvailabilityByIdController,
     createAvailabilityController,
     updateAvailabilityController,
@@ -21,6 +22,12 @@ router.get(
     '/',
     authorizePermission('AVAILABILITY_VIEW'),
     getAllAvailabilityController
+);
+
+router.get(
+    '/slots',
+    authorizePermission('AVAILABILITY_VIEW'),
+    getAvailableSlotsController
 );
 
 router.get(

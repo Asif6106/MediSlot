@@ -1,0 +1,82 @@
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <div class="mb-4">
+        <h3 class="fw-bold">Doctor Dashboard</h3>
+        <p class="text-muted mb-0">
+            Overview of your appointments and patient visits.
+        </p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6 col-xl-4">
+            <div class="card dashboard-card">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Today's Appointments</p>
+                    <h3 class="fw-bold mb-0">{{ statistics()?.todayAppointments ?? '--' }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+            <div class="card dashboard-card">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Pending Appointments</p>
+                    <h3 class="fw-bold mb-0">{{ statistics()?.pendingAppointments ?? '--' }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+            <div class="card dashboard-card">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Completed Appointments</p>
+                    <h3 class="fw-bold mb-0">{{ statistics()?.completedAppointments ?? '--' }}</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Today's Appointments -->
+    <div class="card dashboard-card">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Today's Appointments</h5>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Appointment ID</th>
+                            <th>Patient</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (loading()) {
+                            <tr><td colspan="4" class="text-center text-muted py-4">Loading appointments...</td></tr>
+                        } @else if (appointments().length === 0) {
+                            <tr><td colspan="4" class="text-center text-muted py-4">No appointments today.</td></tr>
+                        } @else {
+                            @for (appointment of appointments(); track appointment.id) {
+                                <tr>
+                                    <td>#{{ appointment.id }}</td>
+                                    <td>{{ appointment.patientName }}</td>
+                                    <td>{{ appointment.startTime | date:'shortTime' }}</td>
+                                    <td><span class="badge text-bg-secondary">{{ appointment.status }}</span></td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>

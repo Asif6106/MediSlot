@@ -1,0 +1,36 @@
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <h3>MediSlot</h3>
+            <small>Doctor Appointment System</small>
+        </div>
+
+        <nav class="sidebar-nav">
+            @for (item of navigation(); track item.path) {
+            <a [routerLink]="item.path" routerLinkActive="active">{{ item.label }}</a>
+            }
+        </nav>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-content">
+
+        <header class="top-header">
+            <h5>Doctor Appointment Management</h5>
+            <div class="d-flex align-items-center gap-3">
+                @if (auth.currentUser(); as user) {
+                <span><strong>{{ user.email }}</strong><br><small>{{ user.role }}</small></span>
+                }
+                <button type="button" class="btn btn-outline-primary btn-sm" (click)="logout()">Logout</button>
+            </div>
+        </header>
+
+        <section class="page-content">
+            <router-outlet></router-outlet>
+        </section>
+
+    </main>
+
+</div>

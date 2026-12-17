@@ -486,10 +486,64 @@
     {
       "name": "getavailability",
       "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_1d9q}}",
+              "type": "string"
+            }
+          ]
+        },
         "method": "GET",
         "header": [],
         "url": {
-          "raw": ""
+          "raw": "{{baseUrl}}/availability",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "availability"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getAvailableSlots",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_1d9q}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/availability/slots?doctorId=1&date={{availableDate}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "availability",
+            "slots"
+          ],
+          "query": [
+            {
+              "key": "doctorId",
+              "value": "1"
+            },
+            {
+              "key": "date",
+              "value": "{{availableDate}}"
+            }
+          ]
         }
       },
       "response": []
@@ -511,7 +565,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"doctorId\": 1,\r\n  \"availableDate\": \"2026-12-17\",\r\n  \"startTime\": \"13:00\",\r\n  \"endTime\": \"17:00\"\r\n}",
+          "raw": "{\r\n  \"doctorId\": 1,\r\n  \"availableDate\": \"{{availableDate}}\",\r\n  \"startTime\": \"13:00\",\r\n  \"endTime\": \"17:00\"\r\n}",
           "options": {
             "raw": {
               "language": "json"

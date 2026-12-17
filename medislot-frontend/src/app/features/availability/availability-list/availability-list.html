@@ -1,0 +1,22 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div><h3 class="fw-bold mb-0">Doctor Availability</h3><p class="text-muted mb-0">Available appointment windows.</p></div>
+    @if (auth.currentUser()?.role === 'Administrator' || auth.currentUser()?.role === 'Doctor') {
+      <a class="btn btn-primary" routerLink="new">+ Add Availability</a>
+    }
+  </div>
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+  <div class="card"><div class="card-body table-responsive"><table class="table align-middle">
+    <thead><tr><th>ID</th><th>Doctor</th><th>Date</th><th>Start</th><th>End</th><th>Actions</th></tr></thead><tbody>
+      @if (loading()) { <tr><td colspan="6" class="text-center py-4">Loading...</td></tr> }
+      @else if (items().length === 0) { <tr><td colspan="6" class="text-center py-4 text-muted">No availability found.</td></tr> }
+      @else { @for (item of items(); track item.id) { <tr>
+        <td>{{ item.id }}</td><td>{{ item.doctorName }}</td><td>{{ normalizeAvailableDate(item.availableDate) }}</td><td>{{ item.startTime }}</td><td>{{ item.endTime }}</td>
+        <td>
+          @if (auth.currentUser()?.role === 'Administrator' || auth.currentUser()?.role === 'Doctor') {
+            <div class="d-flex gap-2"><a class="btn btn-sm btn-outline-primary" [routerLink]="[item.id, 'edit']">Edit</a><button class="btn btn-sm btn-outline-danger" type="button" (click)="deleteItem(item)">Delete</button></div>
+          }
+        </td>
+      </tr> } }
+    </tbody></table></div></div>
+</div>
