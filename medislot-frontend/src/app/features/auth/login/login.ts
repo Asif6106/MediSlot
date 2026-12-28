@@ -1,5 +1,5 @@
 
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -9,6 +9,7 @@ import {
 
 import { Auth } from '../../../core/services/auth';
 import { Router } from '@angular/router';
+import { email } from '@angular/forms/signals';
 
 @Component({
   selector: 'app-login',
@@ -18,22 +19,23 @@ import { Router } from '@angular/router';
 })
 export class Login {
 
+  private fb = inject(FormBuilder);
   successMessage = signal('');
   errorMessage = signal('');
   isLoading = signal(false);
 
-  loginForm: FormGroup;
+
+  loginForm: FormGroup = this.fb.group({
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', Validators.required]
+  });;
 
   constructor(
-    private fb: FormBuilder,
     private auth: Auth,
     private router: Router
   ) {
-    this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', Validators.required]
-    });
   }
+
 
   onSubmit(): void {
 
@@ -42,6 +44,7 @@ export class Login {
       return;
     }
 
+
     this.isLoading.set(true);
     this.auth.login(this.loginForm.value).subscribe({
 
@@ -49,6 +52,7 @@ export class Login {
         this.isLoading.set(false);
         this.successMessage.set('Login successful.');
         this.errorMessage.set('')
+
         switch (response.data.user.role) {
 
           case 'Administrator':
@@ -68,6 +72,7 @@ export class Login {
             break;
 
         }
+
       },
 
       error: (error) => {

@@ -16,9 +16,11 @@ import { Appointment } from '../../../core/services/api.models';
 export class AppointmentDetail {
   appointment = signal<Appointment | null>(null);
   rescheduleForm;
+  isRescheduleOpen = signal(false);
   slots = signal<string[]>([]);
   error = signal('');
   success = signal('');
+  isRescheduling = signal(false);
   constructor(private route: ActivatedRoute, private appointmentsService: AppointmentsService, private availabilityService: AvailabilityService, private fb: FormBuilder, readonly auth: Auth, private router: Router) {
     this.rescheduleForm = this.fb.group({ date: ['', Validators.required], startTime: ['', Validators.required] });
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -45,15 +47,29 @@ export class AppointmentDetail {
       error: (error) => this.error.set(error.error?.message || 'Unable to load available slots')
     });
   }
+  toggleReschedule(): void {
+    this.isRescheduleOpen.update((isOpen) => !isOpen);
+    this.error.set('');
+    this.success.set('');
+  }
   reschedule(): void {
     const item = this.appointment();
     if (!item || this.rescheduleForm.invalid) { this.rescheduleForm.markAllAsTouched(); return; }
     const value = this.rescheduleForm.value;
     const start = value.startTime!;
     const endDate = new Date(new Date(start).getTime() + 30 * 60 * 1000).toISOString();
+    this.isRescheduling.set(true);
     this.appointmentsService.reschedule(item.id, { startTime: start, endTime: endDate }).subscribe({
-      next: () => { this.success.set('Appointment rescheduled.'); this.load(item.id); },
-      error: (error) => this.error.set(error.error?.message || 'Unable to reschedule')
+      next: () => {
+        this.success.set('Appointment rescheduled.');
+        this.isRescheduling.set(false);
+        this.isRescheduleOpen.set(false);
+        this.load(item.id);
+      },
+      error: (error) => {
+        this.error.set(error.error?.message || 'Unable to reschedule');
+        this.isRescheduling.set(false);
+      }
     });
   }
   cancel(): void {

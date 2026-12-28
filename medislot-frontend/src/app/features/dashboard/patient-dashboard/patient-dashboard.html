@@ -39,7 +39,8 @@
             <div class="card dashboard-card">
                 <div class="card-body">
                     <p class="text-muted mb-2">Cancelled Appointments</p>
-                    <h3 class="fw-bold mb-0">{{ allAppointments().filter((item) => item.status === 'Cancelled').length }}</h3>
+                    <h3 class="fw-bold mb-0">{{ allAppointments().filter((item) => item.status === 'Cancelled').length
+                        }}</h3>
                 </div>
             </div>
         </div>
@@ -67,20 +68,24 @@
 
                     <tbody>
                         @if (loading()) {
-                            <tr><td colspan="6" class="text-center text-muted py-4">Loading appointments...</td></tr>
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">Loading appointments...</td>
+                        </tr>
                         } @else if (appointments().length === 0) {
-                            <tr><td colspan="6" class="text-center text-muted py-4">No upcoming appointments.</td></tr>
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">No upcoming appointments.</td>
+                        </tr>
                         } @else {
-                            @for (appointment of appointments(); track appointment.id) {
-                                <tr>
-                                    <td>#{{ appointment.id }}</td>
-                                    <td>{{ appointment.doctorName }}</td>
-                                    <td>{{ appointment.specialization }}</td>
-                                    <td>{{ appointment.startTime | date:'mediumDate' }}</td>
-                                    <td>{{ appointment.startTime | date:'shortTime' }}</td>
-                                    <td><span class="badge text-bg-secondary">{{ appointment.status }}</span></td>
-                                </tr>
-                            }
+                        @for (appointment of appointments(); track appointment.id) {
+                        <tr>
+                            <td>{{ appointment.id }}</td>
+                            <td>{{ appointment.doctorName }}</td>
+                            <td>{{ appointment.specialization }}</td>
+                            <td>{{ appointment.startTime | date:'mediumDate' }}</td>
+                            <td>{{ appointment.startTime | date:'shortTime' }}</td>
+                            <td><span class="badge text-bg-secondary">{{ appointment.status }}</span></td>
+                        </tr>
+                        }
                         }
                     </tbody>
                 </table>

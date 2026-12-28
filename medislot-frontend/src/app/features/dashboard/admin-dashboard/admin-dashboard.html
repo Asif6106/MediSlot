@@ -76,20 +76,24 @@
 
                     <tbody>
                         @if (loading()) {
-                            <tr><td colspan="6" class="text-center text-muted py-4">Loading appointments...</td></tr>
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">Loading appointments...</td>
+                        </tr>
                         } @else if (appointments().length === 0) {
-                            <tr><td colspan="6" class="text-center text-muted py-4">No appointments found.</td></tr>
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">No appointments found.</td>
+                        </tr>
                         } @else {
-                            @for (appointment of appointments(); track appointment.id) {
-                                <tr>
-                                    <td>#{{ appointment.id }}</td>
-                                    <td>{{ appointment.patientName }}</td>
-                                    <td>{{ appointment.doctorName }}</td>
-                                    <td>{{ appointment.startTime | date:'mediumDate' }}</td>
-                                    <td>{{ appointment.startTime | date:'shortTime' }}</td>
-                                    <td><span class="badge text-bg-secondary">{{ appointment.status }}</span></td>
-                                </tr>
-                            }
+                        @for (appointment of appointments(); track appointment.id) {
+                        <tr>
+                            <td>{{ appointment.id }}</td>
+                            <td>{{ appointment.patientName }}</td>
+                            <td>{{ appointment.doctorName }}</td>
+                            <td>{{ appointment.startTime | date:'mediumDate' }}</td>
+                            <td>{{ appointment.startTime | date:'shortTime' }}</td>
+                            <td><span class="badge text-bg-secondary">{{ appointment.status }}</span></td>
+                        </tr>
+                        }
                         }
                     </tbody>
                 </table>

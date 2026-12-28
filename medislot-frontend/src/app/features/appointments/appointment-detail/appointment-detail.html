@@ -1,7 +1,7 @@
 @if (appointment(); as item) {
 <div class="container-fluid">
   <div class="mb-4">
-    <h3 class="fw-bold">Appointment #{{ item.id }}</h3>
+    <h3 class="fw-bold">Appointment {{ item.id }}</h3>
   </div>
   @if (error()) { <div class="alert alert-danger">{{ error() }}</div> } @if (success()) { <div
     class="alert alert-success">{{ success() }}</div> }
@@ -31,8 +31,9 @@
     @if (auth.currentUser()?.role === 'Patient' || auth.currentUser()?.role === 'Receptionist' ||
     auth.currentUser()?.role === 'Administrator')
     {
-    <button class="btn btn-outline-primary" type="button" data-bs-toggle="collapse"
-      data-bs-target="#rescheduleForm">Reschedule</button>
+    <button class="btn btn-outline-primary" type="button" (click)="toggleReschedule()">
+      {{ isRescheduleOpen() ? 'Close Reschedule' : 'Reschedule' }}
+    </button>
     <button class="btn btn-outline-danger" type="button" (click)="cancel()">Cancel</button>
     }
     @if (auth.currentUser()?.role === 'Doctor' || auth.currentUser()?.role === 'Administrator') { <button
@@ -40,7 +41,8 @@
   </div>
   @if (auth.currentUser()?.role === 'Patient' || auth.currentUser()?.role === 'Receptionist' || auth.currentUser()?.role
   === 'Administrator') {
-  <div class="collapse card" id="rescheduleForm">
+  @if (isRescheduleOpen()) {
+  <div class="card" id="rescheduleForm">
     <div class="card-body">
       <form [formGroup]="rescheduleForm" (ngSubmit)="reschedule()">
         <div class="row g-3">
@@ -52,10 +54,13 @@
                 date:'medium' }}</option> }
             </select></div>
         </div>
-        <button class="btn btn-primary mt-3">Save Reschedule</button>
+        <button class="btn btn-primary mt-3" [disabled]="isRescheduling()">
+          {{ isRescheduling() ? 'Saving...' : 'Save Reschedule' }}
+        </button>
       </form>
     </div>
   </div>
+  }
   }
   }
 </div>

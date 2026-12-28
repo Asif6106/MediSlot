@@ -39,7 +39,8 @@
             <div class="card dashboard-card">
                 <div class="card-body">
                     <p class="text-muted mb-2">Completed Appointments</p>
-                    <h3 class="fw-bold mb-0">{{ appointments().filter((item) => item.status === 'Completed').length }}</h3>
+                    <h3 class="fw-bold mb-0">{{ appointments().filter((item) => item.status === 'Completed').length }}
+                    </h3>
                 </div>
             </div>
         </div>
@@ -66,19 +67,23 @@
 
                     <tbody>
                         @if (loading()) {
-                            <tr><td colspan="5" class="text-center text-muted py-4">Loading appointments...</td></tr>
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">Loading appointments...</td>
+                        </tr>
                         } @else if (appointments().length === 0) {
-                            <tr><td colspan="5" class="text-center text-muted py-4">No appointments today.</td></tr>
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">No appointments today.</td>
+                        </tr>
                         } @else {
-                            @for (appointment of appointments(); track appointment.id) {
-                                <tr>
-                                    <td>#{{ appointment.id }}</td>
-                                    <td>{{ appointment.patientName }}</td>
-                                    <td>{{ appointment.doctorName }}</td>
-                                    <td>{{ appointment.startTime | date:'shortTime' }}</td>
-                                    <td><span class="badge text-bg-secondary">{{ appointment.status }}</span></td>
-                                </tr>
-                            }
+                        @for (appointment of appointments(); track appointment.id) {
+                        <tr>
+                            <td>{{ appointment.id }}</td>
+                            <td>{{ appointment.patientName }}</td>
+                            <td>{{ appointment.doctorName }}</td>
+                            <td>{{ appointment.startTime | date:'shortTime' }}</td>
+                            <td><span class="badge text-bg-secondary">{{ appointment.status }}</span></td>
+                        </tr>
+                        }
                         }
                     </tbody>
                 </table>
